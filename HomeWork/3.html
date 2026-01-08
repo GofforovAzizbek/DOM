@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+    
+    <p id="time">0</p>
+    <button onclick="start()">Start</button>
+    <button onclick="stop()">Stop</button>
+    
+    <script>
+        let second = 0;
+        let timer = null;
+        
+        function start() {
+            if (timer !== null) return; 
+            
+            timer = setInterval(() => {
+                second++;
+                document.getElementById("time").innerText = second;
+            }, 1000);
+        }
+        
+        function stop() {
+            clearInterval(timer);
+            timer = null; 
+        }
+    </script>
+    
+</body>
+</html>

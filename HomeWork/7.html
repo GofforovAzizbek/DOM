@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        #glass {
+            width: 100px;
+            height: 200px;
+            border: 2px solid black;
+            position: relative;
+            background: #fff;
+            overflow: hidden;
+            border-radius: 5px;
+        }
+        #water {
+            width: 100%;
+            height: 100%;
+            background: blue;
+            position: absolute;
+            bottom: 0;
+        }
+        button {
+            margin-top: 20px;
+            padding: 8px 16px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="glass">
+        <div id="water"></div>
+    </div>
+    <button onclick="pour()">Pour</button>
+    
+    <script>
+        const water = document.getElementById("water");
+        
+        function pour() {
+            let h = 100; 
+            
+            const interval = setInterval(() => {
+                h--; 
+                if (h < 0) {
+                    clearInterval(interval);
+                    h = 0;
+                }
+                water.style.height = h + "%";
+            }, 30); 
+        }
+    </script>
+</body>
+</html>

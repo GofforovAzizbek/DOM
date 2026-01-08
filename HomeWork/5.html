@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+    
+    <div id="lamp" style="width:100px;height:100px;background:black;"></div>
+    <button onclick="toggle()">Switch</button>
+    
+    <script>
+        let isOn = false;
+        
+        function toggle() {
+            isOn = !isOn;
+            lamp.style.background = isOn ? "yellow" : "black";
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        
+        #phone {
+            width: 220px;
+            height: 360px;
+            background: black;
+            border-radius: 25px;
+            padding: 20px;
+            box-sizing: border-box;
+            color: white;
+            text-align: center;
+        }   
+    </style>
+</head>
+
+<body>
+    
+    <div id="phone">
+        <p id="screen"></p>
+    </div>
+    
+    <button onclick="power()">Power</button>
+    
+    <script>
+        let on = false;
+        let clock = null;
+        
+        const phone = document.getElementById("phone");
+        const screen = document.getElementById("screen");
+        
+        function power() {
+            on = !on;
+            
+            if (on) {
+                phone.classList.add("on");
+                updateTime();
+                clock = setInterval(updateTime, 1000);
+            } else {
+                phone.classList.remove("on");
+                screen.innerText = "";
+                clearInterval(clock);
+                clock = null;
+            }
+        }
+        
+        function updateTime() {
+            const now = new Date();
+            screen.innerText = now.toLocaleTimeString();
+        }
+    </script>
+    
+</body>
+</html>

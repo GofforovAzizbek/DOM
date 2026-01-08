@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            perspective: 800px; 
+        }
+        
+        #door {
+            width: 120px;
+            height: 220px;
+            background: linear-gradient(90deg, #6b3e1e, #8b5a2b);
+            transform-origin: left center; 
+            transition: transform 1s;
+        }
+    </style>
+</head>
+
+<body>
+    
+    <div id="door"></div>
+    <button onclick="toggleDoor()">Open / Close</button>
+    
+    <script>
+        const door = document.getElementById("door");
+        let opened = false;
+        
+        function toggleDoor() {
+            if (!opened) {
+                door.style.transform = "rotateY(-70deg)";
+                opened = true;
+            } else {
+                door.style.transform = "rotateY(0deg)";
+                opened = false;
+            }
+        }
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+        
+        .track {
+            width: 350px;
+            height: 50px;
+            border: 2px solid black;
+            position: relative;
+            margin: 20px;
+            background: #eee;
+        }
+        
+        .car {
+            width: 50px;
+            height: 30px;
+            position: absolute;
+            top: 10px;
+        }
+        
+        #finish-line {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 5px;
+            height: 100%;
+            background: red;
+        }
+        
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="track">
+        <div id="car1" class="car" style="background:red"></div>
+        <div id="finish-line"></div>
+    </div>
+    
+    <div class="track">
+        <div id="car2" class="car" style="background:blue"></div>
+        <div id="finish-line"></div>
+    </div>
+    
+    <button onclick="start()">Start</button>
+    
+    <script>
+        const car1 = document.getElementById("car1");
+        const car2 = document.getElementById("car2");
+        const finishLine = 300;
+        
+        function start() {
+            let p1 = 0;
+            let p2 = 0;
+            
+            let race = setInterval(function () {
+                p1 += Math.random() * 10;
+                p2 += Math.random() * 10;
+                
+                if (p1 > finishLine) p1 = finishLine;
+                if (p2 > finishLine) p2 = finishLine;
+                
+                car1.style.left = p1 + "px";
+                car2.style.left = p2 + "px";
+                
+                if (p1 >= finishLine || p2 >= finishLine) {
+                    clearInterval(race);
+                    if (p1 > p2) {
+                        alert("Qizil yutdi!");
+                    } else if (p2 > p1) {
+                        alert("Ko‘k yutdi!");
+                    } else {
+                        alert("Durang!");
+                    }
+                }
+            }, 100);
+        }
+    </script>
+    
+</body>
+</html>
